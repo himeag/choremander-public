@@ -1,0 +1,370 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+:root {
+  /* Dark theme (default) - Moonlight inspired */
+  --background: #191a2a;
+  --background-secondary: #1e2030;
+  --foreground: #c8d3f5;
+  --foreground-muted: #828bb8;
+
+  /* Accent colors - Moonlight cyan/purple */
+  --accent-primary: #78dbff;
+  --accent-secondary: #c4a2ff;
+
+  /* Card styles */
+  --card-background: #222436;
+  --card-border: #2f334d;
+  --card-shadow: rgba(120, 219, 255, 0.05);
+
+  /* Divider */
+  --divider: #2f334d;
+
+  /* Input focus */
+  --input-focus-bg: #2f334d;
+
+  /* Status colors */
+  --success: #c3e88d;
+  --error: #ff757f;
+  --warning: #ffc777;
+
+  /* Lunch category accents (builder + board). Layer on the theme — every
+     value must read against --card-background in BOTH themes. */
+  --lunch-protein: #ff9e87;
+  --lunch-carb: #ffc777;
+  --lunch-veggie: #a8e07e;
+  --lunch-fruit: #ff8fb8;
+  --lunch-dessert: #c4a2ff;
+  --lunch-tile-bg: #2a2d45;
+}
+
+/* Light theme - Soft muted pastels */
+[data-theme="light"] {
+  --background: #f8faf8;
+  --background-secondary: #ffffff;
+  --foreground: #2d3436;
+  --foreground-muted: #7f8c8d;
+
+  /* Accent colors - Sage green */
+  --accent-primary: #7d9f85;
+  --accent-secondary: #5a7d62;
+
+  /* Card styles */
+  --card-background: #ffffff;
+  --card-border: #e8ece8;
+  --card-shadow: rgba(45, 52, 54, 0.06);
+
+  /* Divider */
+  --divider: #dce2dc;
+
+  /* Input focus */
+  --input-focus-bg: #f0f4f0;
+
+  /* Status colors */
+  --success: #7d9f85;
+  --error: #c9a0a0;
+  --warning: #d4c4a0;
+
+  /* Lunch category accents */
+  --lunch-protein: #e26d5c;
+  --lunch-carb: #d9a441;
+  --lunch-veggie: #6aa84f;
+  --lunch-fruit: #d16b95;
+  --lunch-dessert: #8f6fc4;
+  --lunch-tile-bg: #fdf9f2;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-background-secondary: var(--background-secondary);
+  --color-foreground: var(--foreground);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-card-background: var(--card-background);
+  --color-card-border: var(--card-border);
+  --color-card-shadow: var(--card-shadow);
+  --color-divider: var(--divider);
+  --color-input-focus-bg: var(--input-focus-bg);
+  --color-success: var(--success);
+  --color-error: var(--error);
+  --color-warning: var(--warning);
+  --font-sans: var(--font-nunito);
+  --font-mono: var(--font-fira-code);
+  --shadow-card: 0 1px 3px var(--card-shadow), 0 1px 2px var(--card-shadow);
+  --color-lunch-protein: var(--lunch-protein);
+  --color-lunch-carb: var(--lunch-carb);
+  --color-lunch-veggie: var(--lunch-veggie);
+  --color-lunch-fruit: var(--lunch-fruit);
+  --color-lunch-dessert: var(--lunch-dessert);
+  --color-lunch-tile-bg: var(--lunch-tile-bg);
+}
+
+/* Market-pager builder (slice 12 design handoff). The handoff's primary
+   purple is the builder's DEFAULT accent, expressed through --accent-primary
+   so a member palette still re-tints the whole surface. Specificity is kept
+   at (0,1,0) via :where() and these rules sit BEFORE the member-theme block,
+   so [data-member-theme] (same specificity, later) always wins when a pair
+   is worn. Surface tokens (--mp-*) are design-owned with a value per mode. */
+.market-pager {
+  --accent-primary: #9c8ff0;
+  /* Dark-mode translations of the handoff's lavender surfaces. */
+  --mp-card: #232438;
+  --mp-topbar: #262740;
+  --mp-slot-empty: #2a2b44;
+  --mp-ring: #4a4670;
+  --mp-complete: #63b08c;
+  --mp-complete-text: #8fd6b2;
+  --mp-complete-border: #3b6b52;
+  --mp-progress-icon: #e7b44d;
+  --mp-progress-text: #e0b25e;
+  --mp-progress-border: #6d5a2e;
+  --mp-ready: #f2a93b;
+  --mp-ready-disabled: #6d6350;
+  font-family: var(--font-quicksand), var(--font-nunito), sans-serif;
+}
+:where([data-theme="light"]) .market-pager {
+  --accent-primary: #7a6fd0;
+  /* The handoff token sheet, verbatim. */
+  --mp-card: #f3f0fa;
+  --mp-topbar: #ede9f7;
+  --mp-slot-empty: #f6f4fb;
+  --mp-ring: #b7aedf;
+  --mp-complete: #63b08c;
+  --mp-complete-text: #2e6b4e;
+  --mp-complete-border: #bee3cd;
+  --mp-progress-icon: #e7b44d;
+  --mp-progress-text: #c98a1e;
+  --mp-progress-border: #f3ddb0;
+  --mp-ready: #f2a93b;
+  --mp-ready-disabled: #d8c9a8;
+}
+
+/* Adult shell (slice 13, adult-household handoff) — warm paper surfaces,
+   Newsreader serif headings, hairline dividers, one calm green accent. A
+   typography-led counterpoint to the kid flow. Tokens are design-owned with
+   a value per data-theme mode (dark defaults below, the handoff sheet under
+   light). */
+.adult-shell {
+  --ad-paper: #1d1c17;
+  --ad-card: #24221c;
+  --ad-sidebar: #201f19;
+  --ad-panel: #2a2820;
+  --ad-hairline: #37342b;
+  --ad-input: #45412f;
+  --ad-ink: #eae6da;
+  --ad-secondary: #c9c3b3;
+  --ad-muted: #948d7c;
+  --ad-faint: #6b6557;
+  --ad-green: #5da78d;
+  --ad-green-strong: #74bfa3;
+  --ad-green-soft: #223b32;
+  --ad-green-border: #35594b;
+  --ad-amber: #d0a04b;
+  --ad-amber-soft: #3a3121;
+  --ad-amber-border: #58491f;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+}
+:where([data-theme="light"]) .adult-shell {
+  /* The handoff token sheet, verbatim. */
+  --ad-paper: #ece8e0;
+  --ad-card: #fbfaf6;
+  --ad-sidebar: #f4f1ea;
+  --ad-panel: #f1eee6;
+  --ad-hairline: #e2ddd2;
+  --ad-input: #d8d2c6;
+  --ad-ink: #23201b;
+  --ad-secondary: #4b463d;
+  --ad-muted: #8c8578;
+  --ad-faint: #c9c2b4;
+  --ad-green: #33685a;
+  --ad-green-strong: #2a564a;
+  --ad-green-soft: #e7f0ec;
+  --ad-green-border: #cce0d6;
+  --ad-amber: #b0822b;
+  --ad-amber-soft: #f6ead3;
+  --ad-amber-border: #ead9b0;
+}
+
+/* Newsreader for adult-shell headings, numbers, and panel titles. */
+.ad-serif {
+  font-family: var(--font-newsreader), Georgia, serif;
+}
+
+/* Member palettes (slice 8) — curated avatar+palette pairs, applied via
+   data-member-theme on a surface wrapper (never on <html>). Each palette
+   LAYERS its accent on the app-wide data-theme: only --accent-primary is
+   re-pointed inside the scope, and every pair has a value tuned per mode —
+   dark values read against the dark surfaces, the light block overrides them.
+   Ids must match src/lib/member-themes.ts and the DB CHECK. */
+[data-member-theme] {
+  --accent-primary: var(--member-accent);
+}
+
+[data-member-theme="cat-teal"] {
+  --member-accent: #4fd6be;
+}
+[data-member-theme="sloth-blue"] {
+  --member-accent: #82aaff;
+}
+[data-member-theme="fox-orange"] {
+  --member-accent: #ff966c;
+}
+[data-member-theme="penguin-purple"] {
+  --member-accent: #c4a2ff;
+}
+[data-member-theme="frog-green"] {
+  --member-accent: #c3e88d;
+}
+[data-member-theme="bunny-pink"] {
+  --member-accent: #ff8fb8;
+}
+
+[data-theme="light"] [data-member-theme="cat-teal"] {
+  --member-accent: #0e8a7d;
+}
+[data-theme="light"] [data-member-theme="sloth-blue"] {
+  --member-accent: #3565c4;
+}
+[data-theme="light"] [data-member-theme="fox-orange"] {
+  --member-accent: #c05621;
+}
+[data-theme="light"] [data-member-theme="penguin-purple"] {
+  --member-accent: #7a4fc9;
+}
+[data-theme="light"] [data-member-theme="frog-green"] {
+  --member-accent: #4c8a2f;
+}
+[data-theme="light"] [data-member-theme="bunny-pink"] {
+  --member-accent: #c2447e;
+}
+
+/* The avatar waves hello when its pair is chosen (reduced-motion safe). */
+@keyframes theme-wave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(-16deg);
+  }
+  45% {
+    transform: rotate(12deg);
+  }
+  70% {
+    transform: rotate(-8deg);
+  }
+}
+
+.theme-wave {
+  animation: theme-wave 0.7s ease-in-out;
+}
+
+/* Builder motion — springy, small, and honest about reduced-motion. */
+@keyframes lunch-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.12) rotate(-2deg);
+  }
+  70% {
+    transform: scale(0.96);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes lunch-drop-in {
+  0% {
+    transform: translateY(-8px) scale(0.7);
+    opacity: 0;
+  }
+  60% {
+    transform: translateY(2px) scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes lunch-celebrate {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(-6deg) scale(1.15);
+  }
+  75% {
+    transform: rotate(6deg) scale(1.15);
+  }
+}
+
+.lunch-pop {
+  animation: lunch-pop 0.35s ease-out;
+}
+
+.lunch-drop-in {
+  animation: lunch-drop-in 0.3s ease-out;
+}
+
+.lunch-celebrate {
+  animation: lunch-celebrate 0.5s ease-in-out 2;
+}
+
+/* Grocery list — new rows slide in unobtrusively (adult-in-a-store calm). */
+@keyframes grocery-slide-in {
+  0% {
+    transform: translateY(-6px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.grocery-slide-in {
+  animation: grocery-slide-in 0.25s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lunch-pop,
+  .lunch-drop-in,
+  .lunch-celebrate,
+  .grocery-slide-in,
+  .theme-wave {
+    animation: none;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Typography prose overrides — use theme CSS variables instead of dark:prose-invert */
+.prose {
+  --tw-prose-body: var(--foreground);
+  --tw-prose-headings: var(--foreground);
+  --tw-prose-bold: var(--foreground);
+  --tw-prose-links: var(--accent-primary);
+  --tw-prose-counters: var(--foreground-muted);
+  --tw-prose-bullets: var(--foreground-muted);
+  --tw-prose-quotes: var(--foreground);
+  --tw-prose-quote-borders: var(--card-border);
+  --tw-prose-code: var(--foreground);
+  --tw-prose-pre-bg: var(--background-secondary);
+  --tw-prose-pre-code: var(--foreground);
+  --tw-prose-hr: var(--divider);
+  --tw-prose-th-borders: var(--card-border);
+  --tw-prose-td-borders: var(--card-border);
+}

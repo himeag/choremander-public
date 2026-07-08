@@ -10,6 +10,10 @@ live shared grocery list, and family management in one place.
 > then [docs/surfaces/](docs/surfaces/README.md) and
 > [in-progress-epics/](in-progress-epics/README.md).
 
+| The kid's day builder — one decision per screen | The week at a glance — hand it off when ready |
+| --- | --- |
+| ![The lunch builder's protein step: a carousel of food cards with a "Grace picked this too!" nudge when a sibling chose the same thing, and an "Ask a grown-up for a new protein" escape hatch.](.github/images/lunch-builder-day.png) | ![A kid's lunch week in dark mode: a card per day showing the five picks and whether the day is on the grocery list, with an "I'm ready!" button to hand the plan to a grown-up.](.github/images/lunch-week-summary.png) |
+
 ## Stack
 
 - [Next.js 16](https://nextjs.org) (App Router) + React 19
